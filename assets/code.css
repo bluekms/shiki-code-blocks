@@ -1,0 +1,46 @@
+/* shiki-code-blocks: Shiki transformers only add classes, the styling lives here.
+   Gutter and line colors follow the light editors people know: a tinted gutter with a rule
+   (JetBrains, VS Code), a current-line band on hover, GitHub-style diff rows. */
+/*@font*/
+.scb {
+  --scb-font: "JetBrains Mono", "Cascadia Code", "D2Coding", Consolas, ui-monospace, monospace;
+  --scb-gutter: #f3f4f6; --scb-rule: #d0d7de; --scb-num: #57606a;
+  --scb-gw: calc(var(--scb-w, 2ch) + 2ch + 20px);
+  margin: 14px 0; border: 1px solid #c9d1d9; border-radius: 6px; overflow: hidden; background: #ffffff;
+}
+.scb-head { display: flex; align-items: center; gap: 10px; padding: 5px 8px 5px 12px; background: #eaeef2; border-bottom: 1px solid #c9d1d9; font: 12px/1.6 var(--scb-font); color: #57606a; }
+.scb-title { font-weight: 600; color: #1f2328; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scb-lang { margin-left: auto; text-transform: lowercase; }
+.scb-copy { font: 11px/1.4 sans-serif; color: #57606a; background: #ffffff; border: 1px solid #c9d1d9; border-radius: 4px; padding: 1px 8px; cursor: pointer; user-select: none; }
+.scb-copy:hover { color: #1f2328; background: #f6f8fa; }
+.scb-copy.scb-done { color: #1a7f37; border-color: #8ddb9b; }
+/* The gradient paints the gutter behind the top and bottom padding so it runs edge to edge. */
+.scb pre.shiki { margin: 0; padding: 6px 0; border: 0; border-radius: 0; overflow-x: auto; font: 13.5px/1.6 var(--scb-font); font-variant-ligatures: none; tab-size: 4;
+  background-image: linear-gradient(to right, var(--scb-gutter) calc(var(--scb-gw) - 1px), var(--scb-rule) calc(var(--scb-gw) - 1px), var(--scb-rule) var(--scb-gw), transparent var(--scb-gw)); }
+.scb pre.shiki code { display: block; width: max-content; min-width: 100%; padding: 0; border: 0; background: transparent; font: inherit; white-space: pre; }
+.scb .line { display: block; min-height: 1.6em; padding-right: 16px; }
+/* Line numbers are generated content, so they never end up in a selection or a copy.
+   The gutter is sticky: it stays in place when a long line is scrolled sideways. */
+.scb .line::before { content: attr(data-ln) "  "; position: sticky; left: 0; display: inline-block; box-sizing: border-box; width: var(--scb-gw); padding: 0 8px 0 0; margin-right: 14px; text-align: right; color: var(--scb-num); background: var(--scb-gutter); border-right: 1px solid var(--scb-rule); }
+.scb .line:hover { background: #f0f4f9; }
+.scb .line:hover::before { color: #1f2328; background: #e4e8ec; }
+.scb .line.diff.add { background: #e6ffec; }
+.scb .line.diff.add::before { content: attr(data-ln) " +"; color: #116329; background: #c2f0cd; border-right-color: #4ac26b; font-weight: 700; }
+.scb .line.diff.remove { background: #ffebe9; }
+.scb .line.diff.remove::before { content: attr(data-ln) " -"; color: #a40e26; background: #ffd0cc; border-right-color: #ff8182; font-weight: 700; }
+.scb .line.highlighted { background: #fff8c5; }
+.scb .line.highlighted::before { color: #6f4e00; background: #f8e3a1; border-right: 3px solid #bf8700; font-weight: 700; }
+.scb .line.diff.add:hover { background: #d4f8dd; }
+.scb .line.diff.remove:hover { background: #ffdcd8; }
+.scb .line.highlighted:hover { background: #fff1a3; }
+.scb .line.scb-hunk { background: #ddf4ff; color: #0550ae; }
+.scb .line.scb-hunk::before { content: "⋯ "; color: #0550ae; background: #b6e3ff; border-right-color: #80ccff; }
+.scb.scb-nonum { --scb-gw: calc(2ch + 12px); }
+.scb.scb-nonum .line::before { content: "  "; }
+.scb.scb-nonum .line.diff.add::before { content: " +"; }
+.scb.scb-nonum .line.diff.remove::before { content: " -"; }
+.scb.scb-nonum:not(.scb-has-diff) { --scb-gw: 0px; }
+.scb.scb-nonum:not(.scb-has-diff) pre.shiki { background-image: none; }
+.scb.scb-nonum:not(.scb-has-diff) .line::before { content: none; }
+.scb.scb-nonum:not(.scb-has-diff) .line { padding-left: 14px; }
+@media print { .scb-copy { display: none; } .scb pre.shiki code { width: auto; white-space: pre-wrap; } }

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>shiki-code-blocks 샘플</title>
+<style>
+  body { font: 15px/1.7 "Malgun Gothic", sans-serif; color: #212121; background: #ffffff; max-width: 920px; margin: 32px auto; padding: 0 20px; }
+  h2 { margin-top: 36px; font-size: 18px; }
+</style>
+</head>
+<body>
+<h1>shiki-code-blocks 샘플</h1>
+<p>참고 링크는 외부 참조로 세지 않는다: <a href="https://shiki.style/packages/transformers">Shiki transformers</a></p>
+
+<h2>1. C#, 주석 표기로 diff 와 줄 강조</h2>
+<script type="text/plain" data-lang="csharp" data-title="Server/Foo/FooService.cs" data-start="41">
+public sealed record Foo(int Id, List<string> Tags)
+{
+    public int Sum(IEnumerable<int> xs)
+    {
+        var total = xs.First(); // [!code --]
+        var total = xs.FirstOrDefault(); // [!code ++]
+        if (total < 0 && Tags.Count > 0) // [!code highlight]
+            return 0;
+
+        return total;
+    }
+}
+</script>
+
+<h2>2. C#, pre 와 HTML 이스케이프, data-hl</h2>
+<pre data-lang="cs" data-hl="2-3">var map = new Dictionary&lt;int, string&gt;();
+if (a &amp;&amp; b)
+    map[1] = "x &lt; y";
+</pre>
+
+<h2>3. CSV, data-add 와 data-del (주석이 없는 언어)</h2>
+<pre data-lang="csv" data-title="Item.csv" data-add="4" data-del="3">Id,Name,Price,Tag
+1,Sword,100,weapon
+2,Shield,80,armor
+2,Shield,90,armor
+3,Potion,5,consumable
+</pre>
+
+<h2>4. Markdown, 줄번호 없음</h2>
+<script type="text/plain" data-lang="markdown" data-nonum>
+# 제목
+
+- 항목 **굵게**
+- `code` 와 [링크](https://example.com)
+
+```cs
+var x = 1;
+```
+</script>
+
+<h2>5. git diff 를 그대로 붙이고 C# 로 색칠 (data-diff)</h2>
+<script type="text/plain" data-lang="csharp" data-diff data-title="Server/Foo/BarController.cs">
+diff --git a/Server/Foo/BarController.cs b/Server/Foo/BarController.cs
+index 1a2b3c4..5d6e7f8 100644
+--- a/Server/Foo/BarController.cs
++++ b/Server/Foo/BarController.cs
+@@ -98,7 +98,8 @@ public class BarController
+     public async Task<IActionResult> Get(long usn)
+     {
+-        var user = await repo.Find(usn);
++        var user = await repo.FindAsync(usn, ct);
++        if (user is null) return NotFound();
+
+         return Ok(user);
+     }
+@@ -140,3 +141,3 @@ public class BarController
+     // -- 구분선 주석
+-    private const int Max = 10;
++    private const int Max = 20;
+ }
+</script>
+
+<h2>6. 파일에서 읽기 (data-src, data-lines)</h2>
+<pre data-src="../assets/copy.js" data-lines="4-8" data-hl="5"></pre>
+
+<h2>7. 모르는 언어</h2>
+<pre data-lang="nosuchlang">plain &lt;text&gt;</pre>
+</body>
+</html>

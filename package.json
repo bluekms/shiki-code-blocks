@@ -1,0 +1,19 @@
+{
+  "name": "shiki-code-blocks",
+  "version": "0.1.0",
+  "description": "Claude Code skill: build-time Shiki highlighting for code blocks in single-file offline HTML documents",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "example": "node scripts/highlight.mjs examples/sample.html -o examples/sample.out.html --strict"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@shikijs/transformers": "^4.6.1",
+    "shiki": "^4.6.1"
+  }
+}
