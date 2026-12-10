@@ -7,8 +7,9 @@ A Claude Code skill that highlights code blocks in a standalone HTML document at
 ## 설치 / Install
 
 ```
-~/.claude/skills/shiki-code-blocks/   # 이 폴더를 여기에 둔다 / put this folder here
-npm install                           # 폴더 안에서 한 번 / once, inside the folder
+git clone https://github.com/bluekms/shiki-code-blocks ~/.claude/skills/shiki-code-blocks
+cd ~/.claude/skills/shiki-code-blocks
+npm install
 ```
 
 Node 20 이상이 필요하다. / Requires Node 20+.
